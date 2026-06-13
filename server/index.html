@@ -1,0 +1,110 @@
+<-- demanou foudji karl albert -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SONGO — Multijoueur</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Menu Screen -->
+    <div id="menu-screen">
+        <div class="menu-container">
+            <div class="menu-text">
+                <h1>SONGO</h1>
+                <div class="subtitle">Le jeu de pionts traditionnel du Cameroun</div>
+                <button class="rules-toggle" onclick="toggleRules()">Règles du jeu</button>
+            </div>
+
+            <!-- Rules Panel -->
+            <div id="rules-panel" class="menu-box" style="display:none;">
+                <h2>Règles</h2>
+                <ol>
+                    <li><b>Semez dans le sens horaire</b> depuis une case à au moins 2 graines.</li>
+                    <li><b>Capture :</b> si la dernière graine tombe dans une case adverse contenant 2 à 4 graines, vous les capturez.</li>
+                    <li><b>Capture en série :</b> capturez aussi toutes les cases adjacentes consécutives dans le territoire adverse.</li>
+                    <li><b>Capture case 1 :</b> si le nombre de graines semées est un multiple de 14 et tombe sur la case adverse 1, une graine est capturée.</li>
+                    <li><b>Case 7 interdite :</b> si la case 7 contient 1 ou 2 graines, l'adversaire les reçoit.</li>
+                    <li><b>Solidarité :</b> si l'adversaire n'a plus de graines, vous devez jouer la case ayant le plus de graines.</li>
+                    <li><b>Fin du jeu :</b> le premier à 40 graines gagne.</li>
+                </ol>
+                <div style="text-align:center;margin-top:0.8rem">
+                    <button class="btn-secondary" onclick="toggleRules()">Fermer</button>
+                </div>
+            </div>
+
+            <!-- Create/Join Game -->
+            <div class="menu-box">
+                <h2 class="menu-title">Multijoueur en ligne</h2>
+                <div class="form-actions">
+                    <button class="btn-primary" id="btn-create" onclick="createGame()">Créer une partie</button>
+                    <button class="btn-secondary" id="btn-join-toggle" onclick="showJoinForm()">Rejoindre une partie</button>
+                </div>
+
+                <!-- Join Form -->
+                <div id="join-form" style="display:none;">
+                    <div class="form-group">
+                        <label for="game-code">Code de la partie</label>
+                        <input type="text" id="game-code" placeholder="ABCD12" maxlength="6" autocomplete="off">
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn-primary btn-sm" id="btn-join" onclick="joinGame()">Rejoindre</button>
+                        <button class="btn-secondary btn-sm" onclick="hideJoinForm()">Annuler</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div class="game-container" id="game-screen">
+        <div class="game-header">
+            <div style="text-align:center">
+                <h1>SONGO</h1>
+                <div class="subtitle">Partie : <span id="game-code-display">------</span></div>
+            </div>
+            <div class="game-status">
+                <div class="online-status status-waiting" id="opponent-status">En attente...</div>
+                <div class="score">
+                    <div class="score-value" id="score-2">0</div>
+                    <div class="score-label">Adversaire</div>
+                </div>
+                <div class="score">
+                    <div class="score-value" id="score-1">0</div>
+                    <div class="score-label">Moi</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="turn-indicator" id="turn-indicator">Tour de l'adversaire</div>
+        <div id="solidarity-banner" class="solidarity-banner" style="display:none">Solidarité : jouez la case la plus remplie</div>
+
+        <!-- Board -->
+        <div class="board-container">
+            <div class="board" id="board"></div>
+        </div>
+
+        <!-- Actions -->
+        <div class="footer-actions">
+            <button class="btn-danger" onclick="quitGame()">Quitter</button>
+            <button class="btn-secondary btn-sm" onclick="location.reload()">Accueil</button>
+        </div>
+    </div>
+
+    <!-- End Game Modal -->
+    <div class="overlay" id="modal-overlay">
+        <div class="modal">
+            <h2 id="modal-title">Partie terminée</h2>
+            <div class="score-box" id="modal-score"></div>
+            <p id="modal-message"></p>
+            <button onclick="quitGame()">Quitter</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

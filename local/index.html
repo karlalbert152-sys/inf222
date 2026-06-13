@@ -1,0 +1,78 @@
+
+<-- demanou foudji karl -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Songo — Jeu de Semailles</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="header">
+  <h1>SONGO</h1>
+  <p>Jeu traditionnel de semailles — Cameroun</p>
+</div>
+
+<div class="scores">
+  <div class="score-card north active" id="score-north">
+    <div class="name">Nord</div>
+    <div class="value" id="val-north">0</div>
+  </div>
+  <div class="score-card south" id="score-south">
+    <div class="name">Sud</div>
+    <div class="value" id="val-south">0</div>
+  </div>
+</div>
+
+<div class="status" id="status">Choisissez une case dans votre territoire</div>
+
+<div class="board">
+  <div class="territory">
+    <div class="territory-label north">Nord</div>
+    <div class="holes" id="holes-north"></div>
+  </div>
+  <div class="divider"></div>
+  <div class="territory">
+    <div class="territory-label south">Sud</div>
+    <div class="holes" id="holes-south"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn btn-outline" onclick="resetGame()">Nouvelle partie</button>
+  <button class="btn btn-outline" onclick="toggleRules()">Règles</button>
+</div>
+
+<div class="rules" id="rules" style="display:none">
+  <h3>Plateau</h3>
+  <p>14 cases en anneau, 5 graines chacune (70 total). NORD = cases 0-6, SUD = cases 7-13.</p>
+  <h3>Distribution</h3>
+  <p>Cliquez sur une case de votre territoire. Les graines se distribuent dans le sens horaire, une par une.</p>
+  <h3>Capture</h3>
+  <p>Si la dernière graine tombe dans une case adverse avec 2-4 graines, vous capturez. La prise à la chaîne continue dans les cases précédentes.</p>
+  <h3>Case 1</h3>
+  <p>Si le nombre total de graines distribuées est un multiple de 14 et tombe dans la case 1 adverse, on ne capture qu'1 graine.</p>
+  <h3>Interdictions</h3>
+  <ul>
+    <li>Case 7 avec 1-2 graines : graines retournées à l'adversaire</li>
+    <li>Il est interdit de vider le camp adverse</li>
+  </ul>
+  <h3>Solidarité</h3>
+  <p>Quand le camp adverse est vide, distribuez au moins 7 graines dedans.</p>
+  <h3>Victoire</h3>
+  <p>Premier à 40 graines gagne. Sinon, le plus de graines gagne.</p>
+</div>
+
+<div class="overlay" id="overlay" style="display:none">
+  <div class="overlay-box">
+    <h2 id="winner-text">Victoire !</h2>
+    <p id="winner-detail"></p>
+    <button class="btn btn-primary" onclick="resetGame();document.getElementById('overlay').style.display='none'">Rejouer</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

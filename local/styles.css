@@ -1,0 +1,87 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f4f8;--card:#fff;--primary:#0ea5e9;--primary-dark:#0284c7;
+  --accent:#f59e0b;--text:#1e293b;--text-light:#64748b;
+  --border:#e2e8f0;--radius:12px;--shadow:0 2px 8px rgba(0,0,0,.08);
+}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+
+/* Header */
+.header{text-align:center;margin-bottom:16px}
+.header h1{font-size:1.8rem;color:var(--primary);letter-spacing:.05em}
+.header p{color:var(--text-light);font-size:.85rem}
+
+/* Board */
+.board{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;width:100%;max-width:500px}
+.territory{text-align:center;margin:8px 0}
+.territory-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;margin-bottom:6px}
+.territory-label.north{color:#059669}
+.territory-label.south{color:#2563eb}
+.holes{display:flex;justify-content:center;gap:8px}
+.hole{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#e2e8f0,#cbd5e1);
+  border:3px solid #94a3b8;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:1rem;color:var(--text);
+  transition:all .15s ease;position:relative;
+}
+.hole:hover{transform:scale(1.1);border-color:var(--primary)}
+.hole.selected{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,158,11,.3)}
+.hole.valid{border-color:var(--primary);background:linear-gradient(135deg,#e0f2fe,#bae6fd)}
+.hole.empty{color:var(--text-light);font-weight:400}
+.divider{height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:8px 0}
+
+/* Score bar */
+.scores{display:flex;justify-content:space-between;width:100%;max-width:500px;margin:12px 0;gap:12px}
+.score-card{flex:1;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;text-align:center}
+.score-card .name{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-light)}
+.score-card .value{font-size:1.8rem;font-weight:800;margin-top:4px}
+.score-card.north .value{color:#059669}
+.score-card.south .value{color:#2563eb}
+.score-card.active{outline:3px solid var(--accent)}
+
+/* Status */
+.status{
+  width:100%;max-width:500px;text-align:center;
+  padding:10px;border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);
+  font-size:.9rem;color:var(--text-light);margin-bottom:12px;
+  min-height:40px;display:flex;align-items:center;justify-content:center;
+}
+.status.alert{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+
+/* Controls */
+.controls{display:flex;gap:8px;width:100%;max-width:500px;margin-top:8px}
+.btn{
+  flex:1;padding:10px;border:none;border-radius:var(--radius);
+  font-size:.85rem;font-weight:600;cursor:pointer;transition:all .15s;
+}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-outline{background:transparent;color:var(--text-light);border:2px solid var(--border)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* Rules */
+.rules{width:100%;max-width:500px;margin-top:16px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;font-size:.82rem;color:var(--text-light);line-height:1.6}
+.rules h3{color:var(--text);font-size:.9rem;margin:12px 0 6px}
+.rules h3:first-child{margin-top:0}
+.rules ul{margin-left:16px}
+
+/* Game over overlay */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  display:flex;align-items:center;justify-content:center;z-index:100;
+}
+.overlay-box{
+  background:var(--card);border-radius:var(--radius);padding:32px;text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);max-width:340px;width:90%;
+}
+.overlay-box h2{font-size:1.5rem;margin-bottom:8px}
+.overlay-box p{color:var(--text-light);margin-bottom:20px}
+
+@media(max-width:400px){
+  .hole{width:42px;height:42px;font-size:.85rem}
+  .holes{gap:5px}
+}
